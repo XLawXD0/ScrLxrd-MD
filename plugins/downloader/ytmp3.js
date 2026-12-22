@@ -1,15 +1,2 @@
 'use strict'
-
-module.exports = {
-  name: 'ytmp3',
-  description: 'Download audio YouTube lewat restapi',
-  category: 'downloader',
-  async run({ api, msg, reply }) {
-    const input = msg.text.split(/\s+/).slice(1).join(' ')
-    if (!input) return reply('Contoh: .ytmp3 <url>')
-    const data = await api.get('/downloader/ytmp3', { url: input })
-    const result = data.result || data.data || data
-    const link = result.download || result.url || result.link || result.dl_url
-    await reply(link ? `✅ ${result.title || 'ytmp3'}\n${link}` : (result.answer || result.text || JSON.stringify(result, null, 2)).toString().slice(0, 1500))
-  }
-}
+module.exports = require('../../lib/restapi-plugin').makePlugin({"name": "ytmp3", "cat": "downloader", "path": "/downloader/ytmp3", "method": "GET", "params": ["url", "redirect"], "desc": "Download audio dari YouTube dalam format MP3", "status": "ready"})
