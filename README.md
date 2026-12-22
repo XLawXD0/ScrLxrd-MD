@@ -42,7 +42,7 @@ npm start
 - **Native buttons** — quick-reply and CTA buttons in menus (mod feature of scrlxrd-zapo)
 - **AI icon** on bot replies
 - **Custom pairing codes** — set your own 8-character code
-- **Modular plugins** — drop a file in `plugins/`, it loads automatically
+- **Modular plugins** — drop a file in `plugins/<kategori>/`, it loads automatically
 - **Full restapi powered** — downloader, search, and AI commands all call the ScrLxrd restapi through one central client (`lib/restapi.js`)
 - **One-place restapi domain** — change `global.APIs.scrlxrd` in `config.js` and every plugin follows, no per-plugin edits
 - **Persistent session** — SQLite store di `session/state.sqlite`, pair once and stay logged in
