@@ -195,3 +195,23 @@ Copyright (c) 2026 XLawXD. Licensed under the MIT License.
 ## 🎮 Game (airich)
 
 Game interaktif AI rich HTML (airich): `.snake`, `.2048`, `.breakout`, `.flappy`, `.pong`, `.tetris`, `.memory`, `.sudoku`, `.simon`, `.minesweeper`, `.connect4`, `.whack`, `.wordle`, `.tictactoe`, `.dino`, `.hangman`, `.suit` — richResponseMessage + unifiedResponse HTML primitive, helper dari library mod.
+
+## 💰 Money, Exp, Limit & Premium
+
+Data user tersimpan di `database.json` (dibuat otomatis, tidak ikut ter-push). Daftar dulu: `.daftar nama.umur.gender`.
+
+| Perintah | Fungsi |
+|---|---|
+| `.daftar nama.umur.gender` / `.unreg` | Daftar / hapus pendaftaran |
+| `.profile` | Profil, level, exp, money, limit, premium |
+| `.balance` | Saldo money/exp/limit |
+| `.daily` | Klaim harian (Premium 2x) |
+| `.claim` | Klaim tiap 1 jam |
+| `.levelup` | Naik level pakai exp |
+| `.leaderboard` | Top 10 user |
+| `.buylimit <jumlah>` | Beli limit pakai money |
+| `.transfer @user <jumlah>` | Transfer money |
+| `.premium` | Info & status Premium |
+| `.addprem @user 30d` / `.delprem @user` | Owner: beri/cabut Premium |
+
+User gratis dapat limit harian (reset tiap hari), kategori ai/downloader/tools/sticker/maker/search/cecan/stalk/random kena 1 limit per perintah. Premium limit tanpa batas. Setiap perintah berhasil memberi exp.
