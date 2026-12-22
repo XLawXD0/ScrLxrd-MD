@@ -26,7 +26,6 @@ function finish(m, user, database, usedPrefix, name, age, ageRange, gender) {
   delete user.regName
   delete user.regAge
   delete user.regAgeRange
-  delete user.regChat
   delete user.regStepAt
   user.money += 1000
   user.limit += 10
@@ -39,6 +38,7 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
 
   // langkah 2: nama manual dari balasan teks
   if (command === 'daftar-name') {
+    if (user.regStep !== 'name') return
     const name = (text || '').split('\n')[0].trim().replace(/\s+/g, ' ')
     if (name.length < 2 || name.length > 30)
       return m.reply('Nama harus 2-30 karakter.\nKetik nama kamu lagi ya:')
@@ -53,7 +53,7 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
 
   // langkah 3: pilih rentang umur dari tombol
   if (command === 'daftar-age') {
-    if (!user.regName) return m.reply('Mulai dari awal ya: *' + usedPrefix + 'daftar*')
+    if (!user.regName || user.regStep !== 'age') return
     const range = AGE_RANGES.find(r => r.value === (text || '').trim())
     if (!range) return m.reply('Pilih rentang umur dari tombol, atau daftar manual: *' + usedPrefix + 'daftar nama.umur.M*')
     user.regStep = 'gender'
@@ -72,8 +72,7 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
   // langkah 4: pilih gender dari tombol, nama dari isian manual
   if (command === 'daftar-gender') {
     const gender = (text || '').trim().toUpperCase()
-    if (!['M', 'F'].includes(gender) || !user.regAge || !user.regName)
-      return m.reply('Mulai dari awal ya: *' + usedPrefix + 'daftar*')
+    if (!['M', 'F'].includes(gender) || !user.regAge || !user.regName || user.regStep !== 'gender') return
     return finish(m, user, database, usedPrefix, user.regName, user.regAge, user.regAgeRange, gender)
   }
 
@@ -91,7 +90,6 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
 
   // langkah 1: .daftar tanpa argumen -> tanya nama (manual), lalu tombol umur & gender
   user.regStep = 'name'
-  user.regChat = m.chat
   user.regStepAt = Date.now()
   delete user.regName
   delete user.regAge
