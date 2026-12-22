@@ -56,29 +56,3 @@ global.alvip = {
   durasiMap: { '1bulan': '', '3bulan': '', '1tahun': '' },
   hargaMap: { '1bulan': 1000, '3bulan': 3000, '1tahun': 10000 }
 }
-
-module.exports = {
-  owner: global.owner,
-  botName: global.botName,
-  prefix: global.prefix,
-  mode: global.mode,
-  pairingNumber: global.pairingNumber,
-  pairingCode: global.pairingCode,
-  aiIcon: global.aiIcon,
-  sessionDir: global.sessionDir,
-  APIs: global.APIs,
-  APIKeys: global.APIKeys,
-  WARN_COUNT: Number(global.maxwarn) || 3,
-  settings: require('./settings'),
-  restapi: require('./settings').restapi
-}
-
-// Auto-reload config saat file diubah
-const fs = require('fs')
-const file = require.resolve(__filename)
-fs.watchFile(file, () => {
-  fs.unwatchFile(file)
-  console.log("Update 'config.js'")
-  delete require.cache[file]
-  require(file)
-})

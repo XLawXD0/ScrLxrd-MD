@@ -16,11 +16,11 @@
     "multi-device"
   ],
   "license": "MIT",
-  "main": "index.js",
+  "main": "main.js",
   "name": "scrlxrd-md",
   "scripts": {
-    "check": "node --check index.js && node --check config.js && node --check settings.js && node --check lib/handler.js && node --check lib/serialize.js && node --check lib/restapi.js",
-    "start": "node index.js"
+    "start": "node main.js",
+    "check": "node --check main.js && node --check handler.js && node --check config.js"
   },
   "type": "commonjs",
   "version": "1.0.0"

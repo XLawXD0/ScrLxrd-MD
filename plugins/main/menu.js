@@ -1,34 +1,12 @@
-'use strict'
-
-module.exports = {
-  name: 'menu',
-  aliases: ['help', 'start'],
-  description: 'Tampilkan menu bot',
-  category: 'main',
-  async run({ config, msg, plugins, reply }) {
-    const unique = [...new Map([...plugins.values()].map((p) => [p.name, p])).values()]
-    const groups = {}
-    for (const p of unique) (groups[p.category || 'main'] ||= []).push(p)
-    const lines = []
-    for (const cat of Object.keys(groups).sort()) {
-      lines.push(`├─「 *${cat.toUpperCase()}* 」`)
-      for (const p of groups[cat]) lines.push(`│ ${config.prefix}${p.name}${p.ownerOnly ? ' (owner)' : ''} — ${p.description || ''}`)
-    }
-    const text = [
-      `╭─「 *${config.botName}* 」`,
-      `│ Halo ${msg.pushName || 'kak'}!`,
-      `│ Prefix: ${config.prefix}`,
-      ...lines,
-      '╰─ scrlxrd-zapo'
-    ].join('\n')
-
-    await reply({
-      text,
-      footer: config.botName,
-      buttons: [
-        { type: 'reply', text: '🏓 Ping', id: `${config.prefix}ping` },
-        { type: 'reply', text: 'ℹ️ Info', id: `${config.prefix}info` }
-      ]
-    })
-  }
+let handler = async (m, { conn, text, args, usedPrefix, plugins }) => {
+  const groups = {}
+  for (const [file, p] of Object.entries(plugins)) for (const h of [].concat(p.help || [])) (groups[(p.tags || ['main'])[0]] ||= []).push(h)
+  let lines = [`╭─「 *${global.botName}* 」`, `│ Prefix: ${usedPrefix}`]
+  for (const cat of Object.keys(groups).sort()) { lines.push(`├─「 *${cat.toUpperCase()}* 」`); for (const h of groups[cat].sort()) lines.push(`│ ${usedPrefix}${h}`) }
+  lines.push('╰─ ' + global.wm)
+  await m.reply(lines.join('\n'))
 }
+handler.help = ['menu']
+handler.tags = ['main']
+handler.command = /^menu$/i
+module.exports = handler

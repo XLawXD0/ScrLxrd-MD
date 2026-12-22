@@ -1,15 +1,14 @@
-'use strict'
-
-module.exports = {
-  name: 'blackbox',
-  description: 'Chat AI Blackbox lewat restapi',
-  category: 'ai',
-  async run({ api, msg, reply }) {
-    const input = msg.text.split(/\s+/).slice(1).join(' ')
-    if (!input) return reply('Contoh: .blackbox <text>')
-    const data = await api.get('/ai/blackbox', { text: input })
-    const result = data.result || data.data || data
-    const link = result.download || result.url || result.link || result.dl_url
-    await reply(link ? `✅ ${result.title || 'blackbox'}\n${link}` : (result.answer || result.text || JSON.stringify(result, null, 2)).toString().slice(0, 1500))
-  }
+let handler = async (m, { conn, text }) => {
+  if (!text) throw 'Contoh: .blackbox <text>'
+  let url = global.API('scrlxrd', '/api/ai/blackbox', { text: text }, 'apikey')
+  let res = await fetch(url, { headers: { 'x-api-key': global.APIKeys[global.APIs.scrlxrd] || '' } })
+  let type = res.headers.get('content-type') || ''
+  if (type.startsWith('image/')) return conn.sendMessage(m.chat, { image: Buffer.from(await res.arrayBuffer()), caption: '✅ blackbox' }, { quoted: m })
+  let data = type.includes('json') ? await res.json() : await res.text()
+  let result = data?.result ?? data?.data ?? data
+  await m.reply((typeof result === 'string' ? result : JSON.stringify(result, null, 2)).slice(0, 3000))
 }
+handler.help = ['blackbox']
+handler.tags = ['ai']
+handler.command = /^blackbox$/i
+module.exports = handler

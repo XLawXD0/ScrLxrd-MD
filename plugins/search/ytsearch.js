@@ -1,17 +1,14 @@
-'use strict'
-
-module.exports = {
-  name: 'ytsearch',
-  aliases: ['yts', 'searchyt'],
-  description: 'Cari video YouTube lewat restapi',
-  category: 'search',
-  async run({ api, msg, reply }) {
-    const q = msg.text.split(/\s+/).slice(1).join(' ')
-    if (!q) return reply('Contoh: .ytsearch lofi hip hop')
-    const data = await api.ytSearch(q)
-    const list = data.result || data.data || data.results || []
-    if (!Array.isArray(list) || !list.length) return reply('Tidak ada hasil.')
-    const lines = list.slice(0, 10).map((v, i) => `${i + 1}. ${v.title || v.name || '-'}\n   ${v.url || v.link || ''}`)
-    await reply(`🔎 Hasil pencarian: ${q}\n\n${lines.join('\n')}`)
-  }
+let handler = async (m, { conn, text }) => {
+  if (!text) throw 'Contoh: .ytsearch <q>'
+  let url = global.API('scrlxrd', '/api/search/youtube', { q: text }, 'apikey')
+  let res = await fetch(url, { headers: { 'x-api-key': global.APIKeys[global.APIs.scrlxrd] || '' } })
+  let type = res.headers.get('content-type') || ''
+  if (type.startsWith('image/')) return conn.sendMessage(m.chat, { image: Buffer.from(await res.arrayBuffer()), caption: '✅ ytsearch' }, { quoted: m })
+  let data = type.includes('json') ? await res.json() : await res.text()
+  let result = data?.result ?? data?.data ?? data
+  await m.reply((typeof result === 'string' ? result : JSON.stringify(result, null, 2)).slice(0, 3000))
 }
+handler.help = ['ytsearch']
+handler.tags = ['search']
+handler.command = /^ytsearch$/i
+module.exports = handler

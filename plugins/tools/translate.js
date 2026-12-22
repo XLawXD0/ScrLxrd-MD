@@ -1,15 +1,14 @@
-'use strict'
-
-module.exports = {
-  name: 'translate',
-  description: 'Terjemahkan teks lewat restapi',
-  category: 'tools',
-  async run({ api, msg, reply }) {
-    const input = msg.text.split(/\s+/).slice(1).join(' ')
-    if (!input) return reply('Contoh: .translate <text>')
-    const data = await api.get('/tools/translate', { text: input })
-    const result = data.result || data.data || data
-    const link = result.download || result.url || result.link || result.dl_url
-    await reply(link ? `✅ ${result.title || 'translate'}\n${link}` : (result.answer || result.text || JSON.stringify(result, null, 2)).toString().slice(0, 1500))
-  }
+let handler = async (m, { conn, text }) => {
+  if (!text) throw 'Contoh: .translate <text>'
+  let url = global.API('scrlxrd', '/api/tools/translate', { text: text }, 'apikey')
+  let res = await fetch(url, { headers: { 'x-api-key': global.APIKeys[global.APIs.scrlxrd] || '' } })
+  let type = res.headers.get('content-type') || ''
+  if (type.startsWith('image/')) return conn.sendMessage(m.chat, { image: Buffer.from(await res.arrayBuffer()), caption: '✅ translate' }, { quoted: m })
+  let data = type.includes('json') ? await res.json() : await res.text()
+  let result = data?.result ?? data?.data ?? data
+  await m.reply((typeof result === 'string' ? result : JSON.stringify(result, null, 2)).slice(0, 3000))
 }
+handler.help = ['translate']
+handler.tags = ['tools']
+handler.command = /^translate$/i
+module.exports = handler

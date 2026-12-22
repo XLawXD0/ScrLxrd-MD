@@ -1,2 +1,25 @@
-'use strict'
-module.exports = require('../../lib/restapi-plugin').makePlugin({"name": "makerinfo", "cat": "maker", "path": "/maker/ampreset/info", "method": "GET", "params": ["preset"], "desc": "Cek jumlah slot foto & info preset Alight Motion sebelum render", "status": "ready"})
+let handler = async (m, { conn, text, args }) => {
+  const params = {}
+  const keys = ["preset"]
+  if (keys.length === 1) {
+    if (!text) throw 'Contoh: .makerinfo <' + keys[0] + '>'
+    params[keys[0]] = text
+  } else if (keys.length > 1) {
+    const parts = text.includes('|') ? text.split('|').map(s => s.trim()) : args
+    if (!parts[0]) throw 'Contoh: .makerinfo ' + keys.map(k => '<' + k + '>').join('|')
+    keys.forEach((k, i) => { if (parts[i]) params[k] = parts[i] })
+  }
+  
+  let url = global.API('scrlxrd', '/api/maker/ampreset/info', params, 'apikey')
+  let res = await fetch(url, { headers: { 'x-api-key': global.APIKeys[global.APIs.scrlxrd] || '' } })
+  let type = res.headers.get('content-type') || ''
+  if (type.startsWith('image/')) return conn.sendMessage(m.chat, { image: Buffer.from(await res.arrayBuffer()), caption: '✅ makerinfo' }, { quoted: m })
+  let data = type.includes('json') ? await res.json() : await res.text()
+  let result = data?.result ?? data?.data ?? data
+  let out = typeof result === 'string' ? result : JSON.stringify(result, null, 2)
+  await m.reply(out.slice(0, 3000))
+}
+handler.help = ['makerinfo']
+handler.tags = ['maker']
+handler.command = /^makerinfo$/i
+module.exports = handler
