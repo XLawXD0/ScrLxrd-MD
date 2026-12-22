@@ -16,7 +16,7 @@ module.exports = {
       `│ Prefix: ${config.prefix}`,
       '├─「 *Menu* 」',
       ...lines,
-      '╰─ zapo-md-pro'
+      '╰─ scrlxrd-zapo'
     ].join('\n')
 
     await reply({

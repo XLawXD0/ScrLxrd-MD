@@ -1,16 +1,17 @@
 # 💫 ScrLxrd-MD
 
-*A WhatsApp multi-device bot built from scratch on top of [zapo-md-pro](https://github.com/XLawXD0/zapo-md-pro) — native buttons, AI icon, custom pairing codes, and modular plugins.*
+*A WhatsApp multi-device bot built from scratch on top of [scrlxrd-zapo](https://github.com/XLawXD0/scrlxrd-zapo) — native buttons, AI icon, custom pairing codes, and modular plugins.*
 
 ![version](https://img.shields.io/badge/version-1.0.0-blueviolet)
 ![license](https://img.shields.io/badge/license-MIT-success)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white)
-![Base](https://img.shields.io/badge/base-zapo--md--pro%201.14.0--pro.1-0A7EA4)
+![Base](https://img.shields.io/badge/base-scrlxrd--zapo-0A7EA4)
 
 ---
 
 > [!NOTE]
-> **Branches:** `main` = Baileys version · `zapo` = zapo-md-pro version (this branch). Other branches may use different WhatsApp libraries.
+> **Branches:** `main` = Baileys version · `zapo` = scrlxrd-zapo version (this branch). Other branches may use different WhatsApp libraries.
+> **Note:** the library repo currently lives at [zapo-md-pro](https://github.com/XLawXD0/zapo-md-pro) and will be renamed to **scrlxrd-zapo**.
 
 > [!IMPORTANT]
 > **`ScrLxrd-MD`** is an unofficial WhatsApp bot. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta.
@@ -18,7 +19,7 @@
 > Please use this project responsibly and ensure compliance with WhatsApp's Terms of Service and all applicable laws. Use a secondary number if possible — automation can get accounts restricted.
 
 > [!NOTE]
-> - **Library:** Built on [zapo-md-pro](https://github.com/XLawXD0/zapo-md-pro), a fork of [zapo-js](https://github.com/vinikjkkj/zapo) with extra features not in upstream.
+> - **Library:** Built on [scrlxrd-zapo](https://github.com/XLawXD0/scrlxrd-zapo), a fork of [zapo-js](https://github.com/vinikjkkj/zapo) with extra features not in upstream.
 > - **Session:** Credentials are stored locally in `session/state.sqlite`. Never share that folder.
 
 ---
@@ -111,7 +112,7 @@ await reply({
   footer: 'ScrLxrd-MD',
   buttons: [
     { type: 'reply', text: '🏓 Ping', id: '.ping' },
-    { type: 'url', text: '🌐 GitHub', url: 'https://github.com/XLawXD0/zapo-md-pro' }
+    { type: 'url', text: '🌐 GitHub', url: 'https://github.com/XLawXD0/scrlxrd-zapo' }
   ]
 })
 ```
@@ -130,7 +131,7 @@ For bug reports, feature requests, or general support, please open an issue in t
 
 Maintainer: [XLawXD0](https://github.com/XLawXD0)
 
-Built on [zapo-md-pro](https://github.com/XLawXD0/zapo-md-pro), forked from [zapo-js](https://github.com/vinikjkkj/zapo) by [vinikjkkj](https://github.com/vinikjkkj).
+Built on [scrlxrd-zapo](https://github.com/XLawXD0/scrlxrd-zapo), forked from [zapo-js](https://github.com/vinikjkkj/zapo) by [vinikjkkj](https://github.com/vinikjkkj).
 
 ## License
 

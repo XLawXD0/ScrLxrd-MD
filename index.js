@@ -15,7 +15,7 @@ const config = require('./config')
 const { createHandler } = require('./lib/handler')
 
 async function main() {
-  const { ConsoleLogger, createStore, WaClient } = require('zapo-md-pro')
+  const { ConsoleLogger, createStore, WaClient } = require('scrlxrd-zapo')
   const { createSqliteStore } = require('@zapo-js/store-sqlite')
 
   fs.mkdirSync(path.join(__dirname, config.sessionDir), { recursive: true })
@@ -71,7 +71,7 @@ async function main() {
 
   if (config.pairingNumber && !client.getState().registered) {
     await new Promise((resolve) => client.once('auth_pairing_required', resolve))
-    // Kode pairing custom adalah fitur zapo-md-pro (argumen ketiga).
+    // Kode pairing custom adalah fitur scrlxrd-zapo (argumen ketiga).
     const code = await client.auth.requestPairingCode(
       config.pairingNumber,
       true,
