@@ -1,20 +1,14 @@
-const AGE_SECTIONS = [
-  { title: 'Anak & Remaja', rows: [
-    { label: '5-9 tahun', value: '5-9', age: 7 },
-    { label: '10-12 tahun', value: '10-12', age: 11 },
-    { label: '13-15 tahun', value: '13-15', age: 14 },
-    { label: '16-17 tahun', value: '16-17', age: 16 }
-  ] },
-  { title: 'Dewasa', rows: [
-    { label: '18-20 tahun', value: '18-20', age: 19 },
-    { label: '21-24 tahun', value: '21-24', age: 22 },
-    { label: '25-29 tahun', value: '25-29', age: 27 },
-    { label: '30-34 tahun', value: '30-34', age: 32 },
-    { label: '35-39 tahun', value: '35-39', age: 37 },
-    { label: '40-49 tahun', value: '40-49', age: 44 },
-    { label: '50+ tahun', value: '50+', age: 50 }
-  ] }
-]
+const AGE_SECTIONS = []
+for (let start = 10; start <= 60; start += 10) {
+  const end = Math.min(start + 9, 60)
+  AGE_SECTIONS.push({
+    title: `Umur ${start}-${end}`,
+    rows: Array.from({ length: end - start + 1 }, (_, i) => {
+      const age = start + i
+      return { label: `${age} tahun`, value: String(age), age }
+    })
+  })
+}
 const AGE_RANGES = AGE_SECTIONS.flatMap(sec => sec.rows)
 
 async function sendList(conn, m, text, buttonText, sections) {
@@ -61,7 +55,7 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
     return sendList(conn, m,
       `Halo ${name}, nama dicatat.\nPencet tombol di bawah untuk memilih umur kamu:`,
       'Pilih Umur',
-      AGE_SECTIONS.map(sec => ({ title: sec.title, rows: sec.rows.map(r => ({ id: usedPrefix + 'daftar-age ' + r.value, title: r.label, description: 'Umur ' + r.value + ' tahun' })) })))
+      AGE_SECTIONS.map(sec => ({ title: sec.title, rows: sec.rows.map(r => ({ id: usedPrefix + 'daftar-age ' + r.value, title: r.label, description: 'Saya berumur ' + r.age + ' tahun' })) })))
   }
 
   // langkah 3: pilih rentang umur dari tombol
