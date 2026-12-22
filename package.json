@@ -2,8 +2,7 @@
   "dependencies": {
     "@zapo-js/store-sqlite": "^1.4.0",
     "better-sqlite3": "^11.0.0",
-    "scrlxrd-zapo": "github:XLawXD0/scrlxrd-zapo",
-    "dotenv": "^16.4.5"
+    "scrlxrd-zapo": "github:XLawXD0/scrlxrd-zapo"
   },
   "description": "WhatsApp multi-device bot built from scratch on scrlxrd-zapo \u2014 native buttons, AI icon, custom pairing codes, modular plugins.",
   "engines": {

@@ -1,6 +1,5 @@
 node_modules/
 session/
-.env
 *.sqlite
 *.sqlite-journal
 *.log
