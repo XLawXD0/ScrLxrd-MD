@@ -6,7 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
-    "check": "node --check index.js && node --check config.js && node --check lib/handler.js && node --check lib/serialize.js"
+    "check": "node --check index.js && node --check config.js && node --check settings.js && node --check lib/handler.js && node --check lib/serialize.js && node --check lib/restapi.js"
   },
   "keywords": [
     "whatsapp",
