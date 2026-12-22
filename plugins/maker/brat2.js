@@ -1,0 +1,2 @@
+'use strict'
+module.exports = require('../../lib/restapi-plugin').makePlugin({"name": "brat2", "cat": "maker", "path": "/maker/brat2", "method": "GET", "params": ["text", "bg", "color", "box_color", "theme", "emoji", "blur", "W", "H", "BOX_W", "BOX_H", "BOX_PAD", "LINE_H", "FS_MIN", "FS_MAX", "BASELINE_ADJ", "FONT_NAME", "FONT_WEIGHT", "FALLBACK_FONT"], "desc": "Generate gambar PNG gaya BRAT (Charli XCX). Support emoji, custom font, blur, theme, dan layout kustom.", "status": "ready"})

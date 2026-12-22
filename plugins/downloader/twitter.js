@@ -1,15 +1,2 @@
 'use strict'
-
-module.exports = {
-  name: 'twitter',
-  description: 'Download Twitter/X lewat restapi',
-  category: 'downloader',
-  async run({ api, msg, reply }) {
-    const input = msg.text.split(/\s+/).slice(1).join(' ')
-    if (!input) return reply('Contoh: .twitter <url>')
-    const data = await api.get('/downloader/twitter', { url: input })
-    const result = data.result || data.data || data
-    const link = result.download || result.url || result.link || result.dl_url
-    await reply(link ? `✅ ${result.title || 'twitter'}\n${link}` : (result.answer || result.text || JSON.stringify(result, null, 2)).toString().slice(0, 1500))
-  }
-}
+module.exports = require('../../lib/restapi-plugin').makePlugin({"name": "twitter", "cat": "downloader", "path": "/downloader/twitter", "method": "GET", "params": ["url"], "desc": "Download gambar atau video dari tweet Twitter/X", "status": "ready"})
