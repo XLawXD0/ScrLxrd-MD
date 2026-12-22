@@ -194,7 +194,7 @@ Copyright (c) 2026 XLawXD. Licensed under the MIT License.
 
 ## 🎮 Game (airich)
 
-Game interaktif AI rich HTML (airich): `.snake`, `.2048`, `.breakout`, `.flappy`, `.pong`, `.tetris`, `.memory`, `.sudoku`, `.simon`, `.minesweeper`, `.connect4`, `.whack`, `.wordle`, `.tictactoe`, `.dino`, `.hangman`, `.suit` — richResponseMessage + unifiedResponse HTML primitive, helper dari library mod.
+Game interaktif AI rich HTML (airich): satu perintah `.richgame` (alias `.game`, `.richgames`) menampilkan daftar pilihan 17 game — Snake, 2048, Breakout, Flappy Bird, Pong, Tetris, Memory, Sudoku, Simon Says, Minesweeper, Connect 4, Whack a Mole, Wordle, Tic Tac Toe, Dino Run, Hangman, Suit — richResponseMessage + unifiedResponse HTML primitive, helper dari library mod.
 
 ## 💰 Money, Exp, Limit & Premium
 

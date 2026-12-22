@@ -23,7 +23,7 @@ let handler = async (m, { conn }) => {
   const { sendAiRichHtml } = await import('scrlxrd-zapo')
   await sendAiRichHtml(conn, m.chat, html, { text: 'Connect 4' })
 }
-handler.help = ['Connect 4']
+handler.help = []
 handler.tags = ['game']
 handler.command = /^(connect4|c4)$/i
 module.exports = handler
