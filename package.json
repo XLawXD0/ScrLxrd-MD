@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "scrlxrd-baileys": "github:XLawXD0/scrlxrd-baileys",
-    "pino": "^9.0.0"
+    "pino": "^9.0.0",
+    "dotenv": "^16.4.5"
   }
 }
