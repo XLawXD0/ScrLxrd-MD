@@ -19,7 +19,7 @@ module.exports = {
     await reply(
       [
         `*${config.botName}*`,
-        `• Library: zapo-md-pro (fork zapo-js)`,
+        `• Library: scrlxrd-baileys (fork Baileys)`,
         `• Node.js: ${process.version}`,
         `• Platform: ${os.platform()} ${os.arch()}`,
         `• Runtime: ${runtime(process.uptime() * 1000)}`,

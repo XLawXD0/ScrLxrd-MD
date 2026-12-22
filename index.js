@@ -15,73 +15,69 @@ const config = require('./config')
 const { createHandler } = require('./lib/handler')
 
 async function main() {
-  const { ConsoleLogger, createStore, WaClient } = require('zapo-md-pro')
-  const { createSqliteStore } = require('@zapo-js/store-sqlite')
+  // scrlxrd-baileys adalah ESM, jadi dimuat lewat dynamic import.
+  const baileys = await import('scrlxrd-baileys')
+  const makeWASocket = baileys.default
+  const { useMultiFileAuthState, fetchLatestBaileysVersion, DisconnectReason } = baileys
+  const pino = require('pino')
 
-  fs.mkdirSync(path.join(__dirname, config.sessionDir), { recursive: true })
+  const sessionPath = path.join(__dirname, config.sessionDir)
+  fs.mkdirSync(sessionPath, { recursive: true })
+  const { state, saveCreds } = await useMultiFileAuthState(sessionPath)
+  const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }))
 
-  const store = createStore({
-    backends: {
-      sqlite: createSqliteStore({ path: path.join(__dirname, config.sessionDir, 'state.sqlite') })
-    },
-    providers: {
-      auth: 'sqlite',
-      signal: 'sqlite',
-      preKey: 'sqlite',
-      session: 'sqlite',
-      identity: 'sqlite',
-      senderKey: 'sqlite',
-      appState: 'sqlite',
-      privacyToken: 'sqlite',
-      messages: 'none',
-      threads: 'none',
-      contacts: 'none'
+  const sock = makeWASocket({
+    version,
+    auth: state,
+    logger: pino({ level: 'silent' }),
+    printQRInTerminal: !config.pairingNumber,
+    browser: [config.botName, 'Chrome', '1.0.0']
+  })
+
+  const handler = createHandler({ client: sock, config, pluginsDir: path.join(__dirname, 'plugins') })
+
+  sock.ev.on('creds.update', saveCreds)
+
+  sock.ev.on('connection.update', async (update) => {
+    const { connection, lastDisconnect, qr } = update
+    if (qr && !config.pairingNumber) {
+      console.log('[pairing] Scan QR di WhatsApp > Perangkat tertaut')
+    }
+    if (connection === 'open') {
+      console.log(`[bot] ${config.botName} online sebagai ${sock.user?.id || ''}. Prefix: ${config.prefix}`)
+    }
+    if (connection === 'close') {
+      const statusCode = lastDisconnect?.error?.output?.statusCode
+      const loggedOut = statusCode === DisconnectReason.loggedOut
+      console.log(`[connection] close (${statusCode || 'unknown'})`)
+      if (!loggedOut) {
+        console.log('[connection] Mencoba reconnect dalam 5 detik...')
+        setTimeout(() => main().catch((err) => console.error('[connection]', err)), 5000)
+      } else {
+        console.log('[connection] Logout. Hapus folder session lalu pairing ulang.')
+      }
     }
   })
 
-  const client = new WaClient({ store, sessionId: 'default' }, new ConsoleLogger('info'))
-  const handler = createHandler({ client, config, pluginsDir: path.join(__dirname, 'plugins') })
-
-  client.on('auth_qr', ({ qr }) => {
-    if (!config.pairingNumber) console.log('[pairing] Scan QR ini di WhatsApp > Perangkat tertaut:\n' + qr)
-  })
-
-  client.on('auth_pairing_code', ({ code }) => {
-    console.log(`[pairing] Kode pairing: ${code}`)
-    console.log('[pairing] Masukkan di WhatsApp > Perangkat tertaut > Tautkan dengan nomor telepon')
-  })
-
-  client.on('auth_paired', ({ credentials }) => {
-    console.log(`[pairing] Terhubung sebagai ${credentials.meJid}`)
-  })
-
-  client.on('connection', (event) => {
-    console.log(`[connection] ${event.status}${event.reason ? ` (${event.reason})` : ''}`)
-    if (event.status === 'close' && !event.isLogout) {
-      console.log('[connection] Mencoba reconnect dalam 5 detik...')
-      setTimeout(() => client.connect().catch((err) => console.error('[connection]', err)), 5000)
+  sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    if (type !== 'notify') return
+    for (const event of messages) {
+      handler.onMessage(event).catch((err) => console.error('[handler]', err))
     }
   })
 
-  client.on('message', (event) => {
-    handler.onMessage(event).catch((err) => console.error('[handler]', err))
-  })
-
-  const connecting = client.connect()
-
-  if (config.pairingNumber && !client.getState().registered) {
-    await new Promise((resolve) => client.once('auth_pairing_required', resolve))
-    // Kode pairing custom adalah fitur zapo-md-pro (argumen ketiga).
-    const code = await client.auth.requestPairingCode(
+  if (config.pairingNumber && !sock.authState.creds.registered) {
+    // Kode pairing custom adalah fitur scrlxrd-baileys (argumen kedua).
+    await new Promise((resolve) => setTimeout(resolve, 3000))
+    const code = await sock.requestPairingCode(
       config.pairingNumber,
-      true,
       config.pairingCode || undefined
     )
     console.log(`[pairing] Kode untuk ${config.pairingNumber}: ${code}`)
+    console.log('[pairing] Masukkan di WhatsApp > Perangkat tertaut > Tautkan dengan nomor telepon')
   }
 
-  await connecting
-  console.log(`[bot] ${config.botName} online. Prefix: ${config.prefix}`)
+  return sock
 }
 
 if (require.main === module) {

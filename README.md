@@ -1,13 +1,16 @@
 # 💫 ScrLxrd-MD
 
-*A WhatsApp multi-device bot built from scratch on top of [zapo-md-pro](https://github.com/XLawXD0/zapo-md-pro) — native buttons, AI icon, custom pairing codes, and modular plugins.*
+*A WhatsApp multi-device bot built from scratch on top of [scrlxrd-baileys](https://github.com/XLawXD0/scrlxrd-baileys) — native buttons, AI icon, custom pairing codes, and modular plugins.*
 
 ![version](https://img.shields.io/badge/version-1.0.0-blueviolet)
 ![license](https://img.shields.io/badge/license-MIT-success)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white)
-![Base](https://img.shields.io/badge/base-zapo--md--pro%201.14.0--pro.1-0A7EA4)
+![Base](https://img.shields.io/badge/base-scrlxrd--baileys-0A7EA4)
 
 ---
+
+> [!NOTE]
+> **Branches:** `main` = Baileys version · `zapo` = scrlxrd-zapo version. Other branches may use different WhatsApp libraries.
 
 > [!IMPORTANT]
 > **`ScrLxrd-MD`** is an unofficial WhatsApp bot. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta.
@@ -15,8 +18,8 @@
 > Please use this project responsibly and ensure compliance with WhatsApp's Terms of Service and all applicable laws. Use a secondary number if possible — automation can get accounts restricted.
 
 > [!NOTE]
-> - **Library:** Built on [zapo-md-pro](https://github.com/XLawXD0/zapo-md-pro), a fork of [zapo-js](https://github.com/vinikjkkj/zapo) with extra features not in upstream.
-> - **Session:** Credentials are stored locally in `session/state.sqlite`. Never share that folder.
+> - **Library:** Built on [scrlxrd-baileys](https://github.com/XLawXD0/scrlxrd-baileys), a fork of [Baileys](https://github.com/WhiskeySockets/Baileys) with extra features not in upstream.
+> - **Session:** Credentials are stored locally in `session/ (multi-file auth state)`. Never share that folder.
 
 ---
 
@@ -27,7 +30,7 @@
 - 🔑 **Custom pairing codes** — pair with your own 8-character code, or scan QR
 - 🧩 **Modular plugins** — drop a file in `plugins/`, it becomes a command
 - 👑 **Owner config** — owner numbers, public/self mode, custom prefix via `.env`
-- 💾 **Persistent session** — SQLite store, pair once and stay logged in
+- 💾 **Persistent session** — multi-file auth state, pair once and stay logged in
 - 🔄 **Auto reconnect** — reconnects on disconnect (except logout)
 
 ### Commands
@@ -64,7 +67,7 @@ Set these in `.env` for link-code pairing with a custom code:
 ```env
 OWNER=6281234567890
 PAIRING_NUMBER=6281234567890
-PAIRING_CODE=ZAPOPRO1
+PAIRING_CODE=SCRLXRD1
 ```
 
 Start the bot, then on your phone open **WhatsApp → Linked devices → Link with phone number** and enter the code shown in the terminal. Leave `PAIRING_NUMBER` empty to pair by scanning the QR string instead.
@@ -108,7 +111,7 @@ await reply({
   footer: 'ScrLxrd-MD',
   buttons: [
     { type: 'reply', text: '🏓 Ping', id: '.ping' },
-    { type: 'url', text: '🌐 GitHub', url: 'https://github.com/XLawXD0/zapo-md-pro' }
+    { type: 'url', text: '🌐 GitHub', url: 'https://github.com/XLawXD0/scrlxrd-baileys' }
   ]
 })
 ```
@@ -127,7 +130,7 @@ For bug reports, feature requests, or general support, please open an issue in t
 
 Maintainer: [XLawXD0](https://github.com/XLawXD0)
 
-Built on [zapo-md-pro](https://github.com/XLawXD0/zapo-md-pro), forked from [zapo-js](https://github.com/vinikjkkj/zapo) by [vinikjkkj](https://github.com/vinikjkkj).
+Built on [scrlxrd-baileys](https://github.com/XLawXD0/scrlxrd-baileys), forked from [Baileys](https://github.com/WhiskeySockets/Baileys) by WhiskeySockets.
 
 ## License
 

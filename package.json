@@ -1,1 +1,26 @@
-{"dependencies":{"@zapo-js/store-sqlite":"^1.4.0","better-sqlite3":"^11.0.0","zapo-md-pro":"github:XLawXD0/zapo-md-pro"},"description":"WhatsApp multi-device bot built from scratch on zapo-md-pro — native buttons, AI icon, custom pairing codes, modular plugins.","engines":{"node":">=20"},"keywords":["whatsapp","bot","zapo","zapo-md-pro","multi-device"],"license":"MIT","main":"index.js","name":"scrlxrd-md","scripts":{"check":"node --check index.js && node --check config.js && node --check lib/handler.js && node --check lib/serialize.js","start":"node index.js"},"type":"commonjs","version":"1.0.0"}
+{
+  "name": "scrlxrd-md",
+  "version": "1.0.0",
+  "description": "WhatsApp multi-device bot built from scratch on scrlxrd-baileys \u2014 native buttons, AI icon, custom pairing codes, modular plugins.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && node --check config.js && node --check lib/handler.js && node --check lib/serialize.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "scrlxrd-baileys",
+    "multi-device"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "scrlxrd-baileys": "github:XLawXD0/scrlxrd-baileys",
+    "pino": "^9.0.0"
+  }
+}
