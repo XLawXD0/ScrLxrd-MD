@@ -4,7 +4,12 @@
  * Konfigurasi bot. Semua bisa dioverride lewat environment variable,
  * jadi tidak perlu edit file ini di server.
  */
+const settings = require('./settings')
+
 module.exports = {
+  settings,
+  restapi: settings.restapi,
+
   // Nama bot yang tampil di menu & info
   botName: process.env.BOT_NAME || 'ScrLxrd-MD',
 
