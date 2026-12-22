@@ -32,10 +32,22 @@ module.exports = {
     const m = simple.smsg(conn, chatUpdate.messages?.[0] || chatUpdate)
     if (!m || !m.text) return
     const prefix = global.prefix || '.'
-    if (!m.text.startsWith(prefix)) return
-    const [cmd, ...args] = m.text.slice(prefix.length).trim().split(/\s+/)
-    const command = (cmd || '').toLowerCase()
-    const text = args.join(' ')
+    // sesi daftar per pengirim (JID): balasan teks biasa = nama manual, maks 5 menit
+    let command, text, args = []
+    const regUser = !m.text.startsWith(prefix) ? database.getUser(m.sender) : null
+    if (regUser && regUser.regStep === 'name' && !regUser.registered) {
+      if (Date.now() - (regUser.regStepAt || 0) > 5 * 60 * 1000) {
+        delete regUser.regStep; delete regUser.regStepAt; database.save()
+        return
+      }
+      command = 'daftar-name'; text = m.text.trim()
+    } else {
+      if (!m.text.startsWith(prefix)) return
+      const [cmd, ...rest] = m.text.slice(prefix.length).trim().split(/\s+/)
+      args = rest
+      command = (cmd || '').toLowerCase()
+      text = args.join(' ')
+    }
     m.command = command
     const user = database.getUser(m.sender)
     m.user = user

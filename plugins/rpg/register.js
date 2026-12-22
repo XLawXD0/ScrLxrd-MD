@@ -23,8 +23,10 @@ function finish(m, user, database, usedPrefix, name, age, ageRange, gender) {
   user.registered = true
   user.regTime = Date.now()
   delete user.regStep
+  delete user.regName
   delete user.regAge
   delete user.regAgeRange
+  delete user.regStepAt
   user.money += 1000
   user.limit += 10
   database.save()
@@ -34,28 +36,44 @@ function finish(m, user, database, usedPrefix, name, age, ageRange, gender) {
 let handler = async (m, { conn, text, command, usedPrefix, user, database }) => {
   if (user.registered) return m.reply('Kamu sudah terdaftar.\nCek profil: *' + usedPrefix + 'profile*')
 
-  // langkah 2: pilih rentang umur dari tombol
+  // langkah 2: nama manual dari balasan teks
+  if (command === 'daftar-name') {
+    if (user.regStep !== 'name') return
+    const name = (text || '').split('\n')[0].trim().replace(/\s+/g, ' ')
+    if (name.length < 2 || name.length > 30)
+      return m.reply('Nama harus 2-30 karakter.\nKetik nama kamu lagi ya:')
+    user.regName = name
+    user.regStep = 'age'
+    user.regStepAt = Date.now()
+    database.save()
+    return sendButtons(conn, m,
+      `Halo ${name}, nama dicatat.\nPilih rentang umur kamu:`,
+      AGE_RANGES.map(r => ({ text: r.label, id: usedPrefix + 'daftar-age ' + r.value })))
+  }
+
+  // langkah 3: pilih rentang umur dari tombol
   if (command === 'daftar-age') {
+    if (!user.regName || user.regStep !== 'age') return
     const range = AGE_RANGES.find(r => r.value === (text || '').trim())
     if (!range) return m.reply('Pilih rentang umur dari tombol, atau daftar manual: *' + usedPrefix + 'daftar nama.umur.M*')
     user.regStep = 'gender'
+    user.regStepAt = Date.now()
     user.regAge = range.age
     user.regAgeRange = range.value
     database.save()
     return sendButtons(conn, m,
-      `Halo ${m.pushName || 'kak'}, umur ${range.label} dicatat.\nTerakhir, pilih gender kamu:`,
+      `Halo ${user.regName}, umur ${range.label} dicatat.\nTerakhir, pilih gender kamu:`,
       [
         { text: '♂️ Male (M)', id: usedPrefix + 'daftar-gender M' },
         { text: '♀️ Female (F)', id: usedPrefix + 'daftar-gender F' }
       ])
   }
 
-  // langkah 3: pilih gender dari tombol, nama dari pushname WhatsApp
+  // langkah 4: pilih gender dari tombol, nama dari isian manual
   if (command === 'daftar-gender') {
     const gender = (text || '').trim().toUpperCase()
-    if (!['M', 'F'].includes(gender) || !user.regAge)
-      return m.reply('Mulai dari awal ya: *' + usedPrefix + 'daftar*')
-    return finish(m, user, database, usedPrefix, m.pushName || 'User', user.regAge, user.regAgeRange, gender)
+    if (!['M', 'F'].includes(gender) || !user.regAge || !user.regName || user.regStep !== 'gender') return
+    return finish(m, user, database, usedPrefix, user.regName, user.regAge, user.regAgeRange, gender)
   }
 
   // manual: .daftar nama.umur.gender
@@ -70,14 +88,16 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
     return finish(m, user, database, usedPrefix, name, age, '', gender)
   }
 
-  // langkah 1: .daftar tanpa argumen -> tombol rentang umur
-  user.regStep = 'age'
+  // langkah 1: .daftar tanpa argumen -> tanya nama (manual), lalu tombol umur & gender
+  user.regStep = 'name'
+  user.regStepAt = Date.now()
+  delete user.regName
+  delete user.regAge
+  delete user.regAgeRange
   database.save()
-  return sendButtons(conn, m,
-    `Halo ${m.pushName || 'kak'}, selamat datang di *${global.botName}*!\nNama kamu diambil dari nama WhatsApp.\nPilih rentang umur kamu:`,
-    AGE_RANGES.map(r => ({ text: r.label, id: usedPrefix + 'daftar-age ' + r.value })))
+  return m.reply(`Halo kak, selamat datang di *${global.botName}*!\n\nSiapa nama kamu?\nKetik nama kamu, contoh: *Budi*`)
 }
 handler.help = ['daftar']
 handler.tags = ['rpg']
-handler.command = /^(daftar|register|reg|daftar-age|daftar-gender)$/i
+handler.command = /^(daftar|register|reg|daftar-name|daftar-age|daftar-gender)$/i
 module.exports = handler
