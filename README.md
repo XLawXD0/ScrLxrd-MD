@@ -9,6 +9,9 @@
 
 ---
 
+> [!NOTE]
+> **Branches:** `main` = Baileys version · `zapo` = zapo-md-pro version (this branch). Other branches may use different WhatsApp libraries.
+
 > [!IMPORTANT]
 > **`ScrLxrd-MD`** is an unofficial WhatsApp bot. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta.
 >
