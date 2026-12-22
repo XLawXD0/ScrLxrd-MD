@@ -46,7 +46,7 @@ module.exports = {
       if (plugin.owner && !m.isOwner) return m.reply('Perintah ini khusus owner.')
       if (plugin.group && !m.isGroup) return m.reply('Perintah ini khusus grup.')
       if (plugin.register && !user.registered && !m.isOwner)
-        return m.reply(`Kamu belum terdaftar.\nDaftar dulu: *${prefix}daftar nama.umur.gender*\nContoh: *${prefix}daftar ${global.nameowner || 'User'}.20.L*`)
+        return m.reply(`Kamu belum terdaftar.\nDaftar dulu: *${prefix}daftar nama.umur.gender*\nContoh: *${prefix}daftar ${global.nameowner || 'User'}.20.M*`)
       if (plugin.premium && !m.isPremium)
         return m.reply(`Fitur ini khusus *Premium*.\nCek info: *${prefix}premium*`)
       const category = file.split(path.sep)[0]

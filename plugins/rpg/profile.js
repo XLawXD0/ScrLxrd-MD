@@ -3,7 +3,7 @@ let handler = async (m, { usedPrefix, user, isPremium, database }) => {
   await m.reply([
     '╭─「 *PROFILE* 」',
     '│ Nama: ' + (user.name || '-'),
-    '│ Umur: ' + (user.age || '-') + ' | Gender: ' + (user.gender === 'L' ? 'Laki-laki' : user.gender === 'P' ? 'Perempuan' : '-'),
+    '│ Umur: ' + (user.age || '-') + ' | Gender: ' + (user.gender === 'M' ? 'Male' : user.gender === 'F' ? 'Female' : '-'),
     '│ Nomor: ' + database.num(m.sender),
     '│ Level: ' + user.level + ' (' + database.role(user.level) + ')',
     '│ Exp: ' + database.fmt(user.exp) + ' / ' + database.fmt(need),
