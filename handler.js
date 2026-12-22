@@ -57,7 +57,10 @@ module.exports = {
       if (!cmds.map(c=>String(c).toLowerCase()).includes(command)) continue
       if (plugin.owner && !m.isOwner) return m.reply('Perintah ini khusus owner.')
       if (plugin.group && !m.isGroup) return m.reply('Perintah ini khusus grup.')
-      if (plugin.register && !user.registered && !m.isOwner)
+      const category0 = file.split(path.sep)[0]
+      const exempt = plugin.register === false || category0 === 'owner' ||
+        ['menu','daftar','daftar-name','daftar-age','daftar-gender','info','ping','owner'].includes(command)
+      if (!exempt && plugin.register !== false && !user.registered && !m.isOwner)
         return m.reply(`Kamu belum terdaftar.\nDaftar dulu, ketik: *${prefix}daftar*\nAtau manual: *${prefix}daftar nama.umur.gender*`)
       if (plugin.premium && !m.isPremium)
         return m.reply(`Fitur ini khusus *Premium*.\nCek info: *${prefix}premium*`)
