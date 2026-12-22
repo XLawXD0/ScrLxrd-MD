@@ -1,6 +1,6 @@
 'use strict'
 
-const { sendAiRichHtml } = require('../../lib/airich')
+const { sendAiRichHtml } = require('scrlxrd-zapo')
 
 const snakeHtml = `<style>*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none} .btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;width:60px;height:60px;display:flex;justify-content:center;align-items:center;font-size:28px;margin:4px} .btn:active{transform:scale(.9)}</style>
 <body style="margin:0;background:transparent;font-family:Arial,sans-serif;color:#eee;touch-action:manipulation">
