@@ -1,12 +1,7 @@
-'use strict'
-
-module.exports = {
-  name: 'ping',
-  aliases: ['p'],
-  description: 'Cek kecepatan respon bot',
-  category: 'main',
-  async run({ reply }) {
-    const start = Date.now()
-    await reply(`🏓 Pong! ${Date.now() - start} ms`)
-  }
+let handler = async (m, { conn, text, args, usedPrefix, plugins }) => {
+  await m.reply('🏓 Pong! ' + (Date.now() - (global.timestamp?.start || Date.now())) + 'ms uptime')
 }
+handler.help = ['ping']
+handler.tags = ['main']
+handler.command = /^ping$/i
+module.exports = handler

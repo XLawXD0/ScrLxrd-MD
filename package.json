@@ -2,11 +2,11 @@
   "name": "scrlxrd-md",
   "version": "1.0.0",
   "description": "WhatsApp multi-device bot built from scratch on scrlxrd-baileys \u2014 native buttons, AI icon, custom pairing codes, modular plugins.",
-  "main": "index.js",
+  "main": "main.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node index.js",
-    "check": "node --check index.js && node --check config.js && node --check settings.js && node --check lib/handler.js && node --check lib/serialize.js && node --check lib/restapi.js"
+    "start": "node main.js",
+    "check": "node --check main.js && node --check handler.js && node --check config.js"
   },
   "keywords": [
     "whatsapp",

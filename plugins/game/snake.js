@@ -48,12 +48,10 @@ document.getElementById('btnR').addEventListener('pointerdown',()=>go('R'));
 overlay('SNAKE GAME','Tap kotak untuk main');requestAnimationFrame(loop);
 </script></body>`
 
-module.exports = {
-  name: 'snake',
-  aliases: ['snakegame'],
-  description: 'Game Snake (airich HTML)',
-  category: 'game',
-  async run({ client, msg }) {
-    await sendAiRichHtml(client, msg.chat, snakeHtml, { text: 'Snake Game' })
-  }
+let handler = async (m, { conn }) => {
+  await sendAiRichHtml(conn, m.chat, snakeHtml, { text: 'Snake Game' })
 }
+handler.help = ['snake']
+handler.tags = ['game']
+handler.command = /^(snake|snakegame)$/i
+module.exports = handler
