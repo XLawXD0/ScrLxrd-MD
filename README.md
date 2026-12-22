@@ -102,7 +102,7 @@ ScrLxrd-MD is a lightweight WhatsApp multi-device bot. The WhatsApp connection u
    MODE=public
    AI_ICON=true
    # Domain restapi — ganti di sini saja, semua plugin ikut
-   RESTAPI_BASE_URL=https://api.sxd.my.id
+   RESTAPI_BASE_URL=https://api.scrlxrd.pp.ua
    RESTAPI_API_KEY=
    ```
 
@@ -121,7 +121,7 @@ Every plugin calls the restapi through `lib/restapi.js`, which reads the base UR
 ```js
 // settings.js
 restapi: {
-  baseUrl: process.env.RESTAPI_BASE_URL || 'https://api.sxd.my.id',
+  baseUrl: process.env.RESTAPI_BASE_URL || 'https://api.scrlxrd.pp.ua',
   apiKey: process.env.RESTAPI_API_KEY || ''
 }
 ```
