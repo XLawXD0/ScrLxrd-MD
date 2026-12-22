@@ -194,4 +194,4 @@ Copyright (c) 2026 XLawXD. Licensed under the MIT License.
 
 ## 🎮 Game (airich)
 
-`.snake` — game Snake interaktif memakai AI rich HTML (airich): richResponseMessage + unifiedResponse HTML primitive.
+Game interaktif AI rich HTML (airich): `.snake`, `.2048`, `.breakout`, `.flappy`, `.pong`, `.tetris`, `.memory`, `.sudoku`, `.simon`, `.minesweeper`, `.connect4`, `.whack`, `.wordle`, `.tictactoe`, `.dino`, `.hangman`, `.suit` — richResponseMessage + unifiedResponse HTML primitive, helper dari library mod.
