@@ -3,3 +3,4 @@ session/
 *.sqlite
 *.sqlite-journal
 *.log
+database.json

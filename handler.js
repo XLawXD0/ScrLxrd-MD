@@ -1,6 +1,7 @@
 let fs = require('fs')
 let path = require('path')
 let simple = require('./lib/simple')
+let database = require('./lib/database')
 
 global.plugins = {}
 function loadPlugins() {
@@ -21,6 +22,9 @@ function loadPlugins() {
   return global.plugins
 }
 
+// kategori yang kena limit secara default (plugin.limit bisa override, false = gratis)
+const LIMIT_CATEGORIES = ['ai', 'downloader', 'tools', 'sticker', 'maker', 'search', 'cecan', 'stalk', 'random']
+
 module.exports = {
   loadPlugins,
   async handler(chatUpdate) {
@@ -33,13 +37,36 @@ module.exports = {
     const command = (cmd || '').toLowerCase()
     const text = args.join(' ')
     m.command = command
+    const user = database.getUser(m.sender)
+    m.user = user
+    m.isPremium = database.isPremium(user, m.sender)
     for (const [file, plugin] of Object.entries(global.plugins)) {
       const cmds = plugin.command instanceof RegExp ? (plugin.command.test(command) ? [command] : []) : [].concat(plugin.command || [])
       if (!cmds.map(c=>String(c).toLowerCase()).includes(command)) continue
       if (plugin.owner && !m.isOwner) return m.reply('Perintah ini khusus owner.')
       if (plugin.group && !m.isGroup) return m.reply('Perintah ini khusus grup.')
-      try { await plugin(m, { conn, args, text, command, usedPrefix: prefix, plugins: global.plugins }) }
-      catch (err) { console.error('[plugin]', file, err); await m.reply('Error: ' + err.message).catch(()=>{}) }
+      if (plugin.register && !user.registered && !m.isOwner)
+        return m.reply(`Kamu belum terdaftar.\nDaftar dulu: *${prefix}daftar nama.umur.gender*\nContoh: *${prefix}daftar ${global.nameowner || 'User'}.20.M*`)
+      if (plugin.premium && !m.isPremium)
+        return m.reply(`Fitur ini khusus *Premium*.\nCek info: *${prefix}premium*`)
+      const category = file.split(path.sep)[0]
+      let cost = plugin.limit === false ? 0
+        : plugin.limit === true ? 1
+        : typeof plugin.limit === 'number' ? plugin.limit
+        : LIMIT_CATEGORIES.includes(category) ? 1 : 0
+      if (m.isPremium || m.isOwner) cost = 0
+      if (cost > 0 && user.limit < cost)
+        return m.reply(`Limit kamu habis.\nBeli limit pakai money: *${prefix}buylimit <jumlah>*\nAtau upgrade Premium (limit tanpa batas): *${prefix}premium*`)
+      if (cost > 0) { user.limit -= cost; database.save() }
+      try {
+        await plugin(m, { conn, args, text, command, usedPrefix: prefix, plugins: global.plugins, user, isPremium: m.isPremium, database })
+        const gain = typeof plugin.exp === 'number' ? plugin.exp : (global.expPerCommand ?? 5)
+        if (gain > 0) { user.exp += gain; database.save() }
+      } catch (err) {
+        if (cost > 0) { user.limit += cost; database.save() }
+        console.error('[plugin]', file, err)
+        await m.reply('Error: ' + err.message).catch(()=>{})
+      }
       break
     }
   }

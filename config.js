@@ -56,3 +56,8 @@ global.alvip = {
   durasiMap: { '1bulan': '', '3bulan': '', '1tahun': '' },
   hargaMap: { '1bulan': 1000, '3bulan': 3000, '1tahun': 10000 }
 }
+
+// Sistem money/exp/limit/premium
+global.limitFree = 25 // limit harian user gratis
+global.limitPrice = 500 // harga 1 limit (money)
+global.expPerCommand = 5 // exp per perintah berhasil
