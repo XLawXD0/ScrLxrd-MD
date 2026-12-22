@@ -21,6 +21,15 @@ async function sendList(conn, m, text, buttonText, sections) {
   }
 }
 
+async function sendButtons(conn, m, text, buttons) {
+  try {
+    const { sendNativeButtons } = await import('scrlxrd-baileys')
+    await sendNativeButtons(conn, m.chat, text, buttons, global.wm, { quoted: m })
+  } catch {
+    await m.reply(text + '\n\n' + buttons.map(b => '• ' + b.id).join('\n'))
+  }
+}
+
 function finish(m, user, database, usedPrefix, name, age, ageRange, gender) {
   user.name = name
   user.age = age
@@ -68,13 +77,12 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
     user.regAge = range.age
     user.regAgeRange = range.value
     database.save()
-    return sendList(conn, m,
-      `Halo ${user.regName}, umur ${range.label} dicatat.\nTerakhir, pencet tombol di bawah untuk memilih gender kamu:`,
-      'Pilih Gender',
-      [{ title: 'Gender', rows: [
-        { id: usedPrefix + 'daftar-gender M', title: '♂️ Male (M)', description: 'Laki-laki' },
-        { id: usedPrefix + 'daftar-gender F', title: '♀️ Female (F)', description: 'Perempuan' }
-      ] }])
+    return sendButtons(conn, m,
+      `Halo ${user.regName}, umur ${range.label} dicatat.\nTerakhir, pilih gender kamu:`,
+      [
+        { text: '♂️ Male', id: usedPrefix + 'daftar-gender M' },
+        { text: '♀️ Female', id: usedPrefix + 'daftar-gender F' }
+      ])
   }
 
   // langkah 4: pilih gender dari tombol, nama dari isian manual
