@@ -190,3 +190,8 @@ If you like this project, please give it a ⭐️ star on GitHub!
 ## 📜 Copyright Notice
 
 Copyright (c) 2026 XLawXD. Licensed under the MIT License.
+
+
+## 🎮 Game (airich)
+
+`.snake` — game Snake interaktif memakai AI rich HTML (airich): richResponseMessage + unifiedResponse HTML primitive.
