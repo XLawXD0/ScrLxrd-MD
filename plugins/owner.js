@@ -7,7 +7,7 @@ module.exports = {
   category: 'main',
   async run({ config, reply }) {
     if (!config.owner.length) {
-      await reply('Owner belum diatur. Isi OWNER di config/.env dulu ya.')
+      await reply('Owner belum diatur. Isi global.owner di config.js dulu ya.')
       return
     }
     await reply({

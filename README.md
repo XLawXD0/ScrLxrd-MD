@@ -21,7 +21,7 @@ Fork [ScrLxrd-MD](https://github.com/XLawXD0/ScrLxrd-MD) to your GitHub account,
 
 ### Step 2: Get Pair Code
 
-Set `PAIRING_NUMBER` (and optionally a custom `PAIRING_CODE`) in `.env`, run the bot, and enter the pairing code in WhatsApp → Linked Devices → Link with phone number. Leave `PAIRING_NUMBER` empty to scan a QR code instead.
+Set `global.pairingNumber` (and optionally `global.pairingCode`) in `config.js`, run the bot, and enter the pairing code in WhatsApp → Linked Devices → Link with phone number. Leave `PAIRING_NUMBER` empty to scan a QR code instead.
 
 ### Step 3: Deploy Now
 
@@ -31,7 +31,7 @@ Deploy on any VPS / panel that runs Node.js ≥ 20:
 git clone -b main https://github.com/XLawXD0/ScrLxrd-MD.git
 cd ScrLxrd-MD
 npm install
-cp .env.example .env   # edit OWNER, PAIRING_NUMBER, RESTAPI_BASE_URL
+# edit config.js: global.owner, global.pairingNumber, global.APIs.scrlxrd
 npm start
 ```
 
@@ -44,7 +44,7 @@ npm start
 - **Custom pairing codes** — set your own 8-character code
 - **Modular plugins** — drop a file in `plugins/`, it loads automatically
 - **Full restapi powered** — downloader, search, and AI commands all call the ScrLxrd restapi through one central client (`lib/restapi.js`)
-- **One-place restapi domain** — change `RESTAPI_BASE_URL` in `.env` (or `settings.js`) and every plugin follows, no per-plugin edits
+- **One-place restapi domain** — change `global.APIs.scrlxrd` in `config.js` and every plugin follows, no per-plugin edits
 - **Persistent session** — multi-file auth state di `session/`, pair once and stay logged in
 - **Public / self mode**, owner-only commands, per-user cooldown
 
@@ -91,7 +91,7 @@ ScrLxrd-MD is a lightweight WhatsApp multi-device bot. The WhatsApp connection u
    npm install
    ```
 
-3. **Configure** — copy `.env.example` to `.env`:
+3. **Configure** — edit `config.js` / `settings.js`:
 
    ```env
    BOT_NAME=ScrLxrd-MD
@@ -102,7 +102,7 @@ ScrLxrd-MD is a lightweight WhatsApp multi-device bot. The WhatsApp connection u
    MODE=public
    AI_ICON=true
    # Domain restapi — ganti di sini saja, semua plugin ikut
-   RESTAPI_BASE_URL=https://api.scrlxrd.pp.ua
+   global.APIs = { scrlxrd: 'https://api.scrlxrd.pp.ua' }
    RESTAPI_API_KEY=
    ```
 
@@ -121,12 +121,11 @@ Every plugin calls the restapi through `lib/restapi.js`, which reads the base UR
 ```js
 // settings.js
 restapi: {
-  baseUrl: process.env.RESTAPI_BASE_URL || 'https://api.scrlxrd.pp.ua',
-  apiKey: process.env.RESTAPI_API_KEY || ''
+  scrlxrd: 'https://api.scrlxrd.pp.ua' // global.APIs di config.js
 }
 ```
 
-Changing the restapi domain = change `RESTAPI_BASE_URL` in `.env` (or that one line in `settings.js`). Plugins never hard-code a domain.
+Changing the restapi domain = edit `global.APIs.scrlxrd` in `config.js` (settings.js follows). No .env needed. Plugins never hard-code a domain.
 
 ### Writing a plugin
 
