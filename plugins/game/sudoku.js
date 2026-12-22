@@ -20,7 +20,7 @@ let handler = async (m, { conn }) => {
   const { sendAiRichHtml } = await import('scrlxrd-baileys')
   await sendAiRichHtml(conn, m.chat, html, { text: 'Sudoku' })
 }
-handler.help = ['Sudoku']
+handler.help = []
 handler.tags = ['game']
 handler.command = /^(sudoku)$/i
 module.exports = handler

@@ -20,7 +20,7 @@ let handler = async (m, { conn }) => {
   const { sendAiRichHtml } = await import('scrlxrd-baileys')
   await sendAiRichHtml(conn, m.chat, html, { text: '2048' })
 }
-handler.help = ['2048']
+handler.help = []
 handler.tags = ['game']
 handler.command = /^(2048|game2048)$/i
 module.exports = handler
