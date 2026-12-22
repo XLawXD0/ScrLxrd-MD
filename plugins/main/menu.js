@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, args, usedPrefix, plugins, user, isPremium
   for (const [file, p] of Object.entries(plugins)) for (const h of [].concat(p.help || [])) (groups[(p.tags || ['main'])[0]] ||= []).push(h)
   let lines = [
     `╭─「 *${global.botName}* 」`,
-    `│ Halo, ${user.name || database.num(m.sender)}`,
+    `│ Halo, ${user.name || m.pushName || 'Kak'}`,
     `│ Level: ${user.level} (${database.role(user.level)}) | Exp: ${database.fmt(user.exp)}/${database.fmt(database.expNeeded(user.level))}`,
     `│ Money: ${database.fmt(user.money)} | Limit: ${isPremium ? '∞' : user.limit}`,
     `│ Premium: ${isPremium ? '✅' : '❌'} | Terdaftar: ${user.registered ? '✅' : '❌ ' + usedPrefix + 'daftar nama.umur.gender'}`,

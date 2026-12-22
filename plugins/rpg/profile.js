@@ -2,7 +2,7 @@ let handler = async (m, { usedPrefix, user, isPremium, database }) => {
   const need = database.expNeeded(user.level)
   await m.reply([
     '╭─「 *PROFILE* 」',
-    '│ Nama: ' + (user.name || '-'),
+    '│ Nama: ' + (user.name || m.pushName || '-'),
     '│ Umur: ' + (user.ageRange || user.age || '-') + ' | Gender: ' + (user.gender === 'M' ? 'Male' : user.gender === 'F' ? 'Female' : '-'),
     '│ Nomor: ' + database.num(m.sender),
     '│ Level: ' + user.level + ' (' + database.role(user.level) + ')',
