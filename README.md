@@ -198,7 +198,7 @@ Game interaktif AI rich HTML (airich): `.snake`, `.2048`, `.breakout`, `.flappy`
 
 ## 💰 Money, Exp, Limit & Premium
 
-Data user tersimpan di `database.json` (dibuat otomatis, tidak ikut ter-push). Daftar dulu: ketik `.daftar` lalu pilih tombol rentang umur dan gender M/F (nama dari nama WhatsApp), atau manual `.daftar nama.umur.gender`.
+Data user tersimpan di `database.json` (dibuat otomatis, tidak ikut ter-push). Daftar dulu: ketik `.daftar`, isi nama, lalu pilih tombol rentang umur dan gender M/F, atau manual `.daftar nama.umur.gender`.
 
 | Perintah | Fungsi |
 |---|---|
