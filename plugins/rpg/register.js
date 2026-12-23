@@ -22,15 +22,22 @@ async function sendList(conn, m, text, buttonText, sections) {
 }
 
 async function sendButtons(conn, m, text, buttons) {
+  // Side-by-side pair via mod helper (interactiveMessage nativeFlow,
+  // location header, limited_time_offer, icon PROMOTION).
   try {
-    const { sendNativeButtons } = await import('scrlxrd-baileys')
-    await sendNativeButtons(conn, m.chat, text, buttons, global.wm, { quoted: m })
+    const { sendSideButtons } = await import('scrlxrd-baileys')
+    return await sendSideButtons(conn, m.chat, text, buttons, global.wm, { quoted: m, jpegThumbnail: require('../../lib/thumbnail')() })
   } catch {
-    await m.reply(text + '\n\n' + buttons.map(b => '• ' + b.id).join('\n'))
+    try {
+      const { sendNativeButtons } = await import('scrlxrd-baileys')
+      await sendNativeButtons(conn, m.chat, text, buttons, global.wm, { quoted: m })
+    } catch {
+      await m.reply(text + '\n\n' + buttons.map(b => '• ' + b.id).join('\n'))
+    }
   }
 }
 
-function finish(m, user, database, usedPrefix, name, age, ageRange, gender) {
+async function finish(conn, m, user, database, usedPrefix, name, age, ageRange, gender) {
   user.name = name
   user.age = age
   user.ageRange = ageRange || ''
@@ -45,7 +52,12 @@ function finish(m, user, database, usedPrefix, name, age, ageRange, gender) {
   user.money += 1000
   user.limit += 10
   database.save()
-  return m.reply(`✅ *Pendaftaran Berhasil*\n\nNama: ${name}\nUmur: ${ageRange || age}\nGender: ${gender === 'M' ? 'Male' : 'Female'}\nBonus: +1.000 money, +10 limit\n\nCek profil: *${usedPrefix}profile*`)
+  return sendButtons(conn, m,
+    `✅ *Pendaftaran Berhasil*\n\nNama: ${name}\nUmur: ${ageRange || age}\nGender: ${gender === 'M' ? 'Male' : 'Female'}\nBonus: +1.000 money, +10 limit`,
+    [
+      { text: '📋 Menu', id: usedPrefix + 'menu' },
+      { text: '👤 Profile', id: usedPrefix + 'profile' }
+    ])
 }
 
 let handler = async (m, { conn, text, command, usedPrefix, user, database }) => {
@@ -89,7 +101,7 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
   if (command === 'daftar-gender') {
     const gender = (text || '').trim().toUpperCase()
     if (!['M', 'F'].includes(gender) || !user.regAge || !user.regName || user.regStep !== 'gender') return
-    return finish(m, user, database, usedPrefix, user.regName, user.regAge, user.regAgeRange, gender)
+    return finish(conn, m, user, database, usedPrefix, user.regName, user.regAge, user.regAgeRange, gender)
   }
 
   // manual: .daftar nama.umur.gender
@@ -101,7 +113,7 @@ let handler = async (m, { conn, text, command, usedPrefix, user, database }) => 
     if (!name || !age || !['M', 'F'].includes(gender))
       return m.reply('Format salah.\nContoh: *' + usedPrefix + 'daftar nama.umur.gender*\n*' + usedPrefix + 'daftar Budi.20.M*\nGender: M = Male, F = Female\n\nAtau ketik *' + usedPrefix + 'daftar* saja untuk daftar pakai tombol.')
     if (age < 5 || age > 100) return m.reply('Umur tidak valid (5-100).')
-    return finish(m, user, database, usedPrefix, name, age, '', gender)
+    return finish(conn, m, user, database, usedPrefix, name, age, '', gender)
   }
 
   // langkah 1: .daftar tanpa argumen -> tanya nama (manual), lalu tombol umur & gender

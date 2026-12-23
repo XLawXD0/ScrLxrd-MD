@@ -5,7 +5,7 @@
  * Semua pengaturan di file ini + settings.js, tanpa .env.
  * Ganti domain restapi cukup edit global.APIs.scrlxrd.
  */
-global.owner = ['6283821123163']
+global.owner = ['6285138784860','6283821123163']
 global.mods = ['6283852553128']
 global.prems = ['6283821123163']
 global.nameowner = 'XLaw XD'
@@ -13,7 +13,15 @@ global.nomorwa = '6283821123163'
 global.numberowner = '6283821123163'
 global.mail = 'scrlxrd-md@ccmail.uk'
 global.gc = '' // link grup WhatsApp
-global.instagram = 'https://instagram.com/dirgasa.xd'
+global.instagram = 'https://instagram.com/dirgasa.n'
+global.alamat = 'Cimahi'
+global.provinsi = 'Jawa Barat'
+global.negara = 'Indonesia'
+global.organisasi = 'ScrLxrd-MD'
+global.kontak = [
+  { nama: 'XLaw XD', jabatan: 'Owner', nomor: '6285138784860' },
+  { nama: 'Moderator', jabatan: 'Moderator', nomor: '6283852553128' }
+]
 global.wm = '© ScrLxrd-MD'
 global.wait = '_*Loading, Please wait...*_'
 global.eror = '_*Server Error bang:(*_'
@@ -28,8 +36,8 @@ global.thumb = 'https://files.catbox.moe/jfmbnh.jpg'
 global.botName = 'ScrLxrd-MD'
 global.prefix = '.'
 global.mode = 'public' // 'public' | 'self'
-global.pairingNumber = '' // contoh: '6281234567890', kosong = scan QR
-global.pairingCode = '' // 8 karakter custom, kosong = acak
+global.pairingNumber = '6285138784860' // contoh: '6281234567890', kosong = scan QR
+global.pairingCode = 'SC4RLXRD' // 8 karakter custom, kosong = acak
 global.aiIcon = true
 global.sessionDir = 'session'
 
